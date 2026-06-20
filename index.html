@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant — Track and Reduce Your Carbon Footprint</title>
+  <meta name="description" content="Verdant is a simple, premium carbon footprint tracker that provides personalized insights, daily challenges, and actionable tips to help you live sustainably.">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Header / Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="leaf-icon">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 9.8a7 7 0 0 1-9 8.2Z"/>
+          <path d="M9 22v-4H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h4"/>
+        </svg>
+        <span>Verdant.</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="dashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-btn" data-tab="log">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Log
+        </button>
+        <button class="nav-btn" data-tab="achievements">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"/><path d="M12 2a4 4 0 0 1 4 4v7a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/></svg>
+          Achievements
+        </button>
+        <button class="nav-btn" data-tab="tips">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+          Tips
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main View Area -->
+  <main class="app-main container">
+
+    <!-- 1. DASHBOARD VIEW -->
+    <section id="tab-dashboard" class="tab-content active-tab">
+      
+      <!-- Top Overview Panel (Forest Green Banner & Monthly Goal) -->
+      <div class="overview-grid">
+        
+        <!-- Hero Card (Last 30 Days) -->
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="hero-label">Last 30 Days</span>
+            <div class="hero-value-container">
+              <span class="hero-value" id="hero-co2">0.00</span>
+              <span class="hero-unit">kg CO<sub>2</sub></span>
+            </div>
+            <p class="hero-desc">
+              You are at <span id="hero-percent">0.0</span>% of your monthly target. Keep going — every action counts.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-light" id="go-to-log">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                log activity
+              </button>
+              <button class="btn btn-outline-light" id="go-to-tips">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                Actions
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Goal Circular Chart -->
+        <div class="goal-card card">
+          <div class="card-header-compact">
+            <h3>Monthly Goal</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green"><path d="M3.85 8.62a4 4 0 0 1 0-7.24m16.3 7.24a4 4 0 0 0 0-7.24M12 22a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div class="radial-progress-container">
+            <svg class="radial-progress" width="120" height="120" viewBox="0 0 120 120">
+              <circle class="radial-bg" cx="60" cy="60" r="50"></circle>
+              <circle class="radial-bar" cx="60" cy="60" r="50" id="goal-progress-bar"></circle>
+            </svg>
+            <div class="radial-text">
+              <span class="value" id="goal-percent-text">0%</span>
+              <span class="label">of target</span>
+            </div>
+          </div>
+          <div class="goal-info">
+            <div class="goal-details">
+              <span class="target-title">Target</span>
+              <span class="target-val"><span id="target-value">500</span> kg / month</span>
+            </div>
+            <button class="btn-text" id="edit-goal-btn">edit goal</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Metrics Strip -->
+      <div class="metrics-grid">
+        <div class="metric-card card">
+          <span class="metric-label">All-time CO<sub>2</sub></span>
+          <span class="metric-value"><span id="metric-alltime">0.00</span> kg</span>
+          <span class="metric-sub">since you joined</span>
+          <div class="metric-border border-green"></div>
+        </div>
+        <div class="metric-card card">
+          <span class="metric-label">Last 7 Days</span>
+          <span class="metric-value"><span id="metric-7days">0.00</span> kg</span>
+          <span class="metric-sub">weekly footprint</span>
+          <div class="metric-border border-orange"></div>
+        </div>
+        <div class="metric-card card">
+          <span class="metric-label">Streak</span>
+          <span class="metric-value"><span id="metric-streak">0</span> days</span>
+          <span class="metric-sub">logging consistency</span>
+          <div class="metric-border border-blue"></div>
+        </div>
+        <div class="metric-card card">
+          <span class="metric-label">Activities</span>
+          <span class="metric-value"><span id="metric-activities">0</span></span>
+          <span class="metric-sub">entries logged</span>
+          <div class="metric-border border-gray"></div>
+        </div>
+      </div>
+
+      <!-- Charts Section (Grid) -->
+      <div class="charts-grid">
+        
+        <!-- Trend Chart -->
+        <div class="chart-card card">
+          <div class="chart-header">
+            <div>
+              <span class="chart-label">Trend</span>
+              <h3>CO<sub>2</sub> emissions, last 30 days</h3>
+            </div>
+            <button class="btn-icon" title="Expand">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="trend-chart-container">
+            <svg class="trend-svg" id="trend-svg" viewBox="0 0 500 200" preserveAspectRatio="none">
+              <!-- Grid lines and line path are rendered dynamically in JS -->
+            </svg>
+            <!-- X axis dates labels container -->
+            <div class="x-axis-labels" id="trend-x-labels"></div>
+          </div>
+        </div>
+
+        <!-- Breakdown Donut Chart -->
+        <div class="chart-card card">
+          <div class="chart-header">
+            <div>
+              <span class="chart-label">Breakdown</span>
+              <h3>By category</h3>
+            </div>
+          </div>
+          <div class="breakdown-container">
+            <div class="donut-chart-wrapper">
+              <svg class="donut-svg" width="160" height="160" viewBox="0 0 160 160">
+                <!-- Background circle -->
+                <circle cx="80" cy="80" r="60" fill="transparent" stroke="#f1f3f5" stroke-width="15"></circle>
+                <!-- Category Segments rendered dynamically in JS -->
+                <g id="donut-segments"></g>
+              </svg>
+              <div class="donut-center-text">
+                <span class="donut-total" id="donut-total-val">0.00</span>
+                <span class="donut-total-label">kg</span>
+              </div>
+            </div>
+            <div class="breakdown-legend">
+              <div class="legend-item" data-category="transport">
+                <span class="legend-color legend-transport"></span>
+                <span class="legend-name">Transport</span>
+                <span class="legend-value" id="legend-val-transport">0.0 kg</span>
+              </div>
+              <div class="legend-item" data-category="energy">
+                <span class="legend-color legend-energy"></span>
+                <span class="legend-name">Energy</span>
+                <span class="legend-value" id="legend-val-energy">0.0 kg</span>
+              </div>
+              <div class="legend-item" data-category="food">
+                <span class="legend-color legend-food"></span>
+                <span class="legend-name">Food & Diet</span>
+                <span class="legend-value" id="legend-val-food">0.0 kg</span>
+              </div>
+              <div class="legend-item" data-category="shopping">
+                <span class="legend-color legend-shopping"></span>
+                <span class="legend-name">Shopping & Waste</span>
+                <span class="legend-value" id="legend-val-shopping">0.0 kg</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- AI Coach Personalized Insights Panel -->
+      <div class="ai-coach-card">
+        <div class="ai-coach-header">
+          <div class="coach-title-container">
+            <div class="coach-icon-bg">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5z"/><path d="M17 16c0-2.2-1.8-4-4-4h-2c-2.2 0-4 1.8-4 4v4h10v-4z"/><circle cx="12" cy="10" r="1"/></svg>
+            </div>
+            <div>
+              <span class="ai-label">AI Coach</span>
+              <h2>Personalized insights</h2>
+            </div>
+          </div>
+          <span class="ai-badge">Antigravity AI</span>
+        </div>
+        <p class="ai-coach-intro">
+          Antigravity AI analyzes your activities and proposes specific actions to reduce CO<sub>2</sub>.
+        </p>
+        <div class="ai-insight-box">
+          <div class="markdown-body" id="ai-insight-content">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2. LOG VIEW -->
+    <section id="tab-log" class="tab-content">
+      <div class="section-title-area">
+        <span class="section-label">Log Activity</span>
+        <h1>What did you do today?</h1>
+        <p class="section-sub">Pick a category, enter the amount, and we'll estimate the CO<sub>2</sub> impact instantly.</p>
+      </div>
+
+      <div class="log-grid">
+        
+        <!-- Activity Logger Form -->
+        <div class="logger-container card">
+          <!-- Category Tabs -->
+          <div class="form-category-tabs">
+            <button class="form-tab-btn active" data-category="transport">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="22" height="13" rx="2" ry="2"/><line x1="12" y1="16" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+              <span>Transport</span>
+            </button>
+            <button class="form-tab-btn" data-category="energy">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Energy</span>
+            </button>
+            <button class="form-tab-btn" data-category="food">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Food & Diet</span>
+            </button>
+            <button class="form-tab-btn" data-category="shopping">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Shopping & Waste</span>
+            </button>
+          </div>
+
+          <form id="activity-form" class="activity-form-body">
+            <!-- Form Inputs Group (will change depending on active category) -->
+            <div id="form-inputs-area">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Notes field -->
+            <div class="form-group">
+              <label for="activity-notes">Notes (Optional)</label>
+              <textarea id="activity-notes" placeholder="Trip to work, dinner with family..." rows="2"></textarea>
+            </div>
+
+            <!-- Date selector (so user can log on previous days if needed) -->
+            <div class="form-group select-date-group">
+              <label for="activity-date">Date</label>
+              <input type="date" id="activity-date">
+            </div>
+
+            <!-- Estimated readout and Add button -->
+            <div class="form-footer">
+              <div class="estimate-box">
+                <span class="label">Estimated</span>
+                <div class="value-row">
+                  <span class="value" id="estimated-co2">0.00</span>
+                  <span class="unit">kgCO<sub>2</sub></span>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="add-activity-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Recent Activities list panel -->
+        <div class="recent-list-container">
+          <div class="recent-list-header">
+            <h3>Recent activities</h3>
+            <span class="recent-count" id="recent-count-text">0 total</span>
+          </div>
+          <div class="recent-list" id="recent-activities-list">
+            <!-- Empty state or list items populated by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. ACHIEVEMENTS VIEW -->
+    <section id="tab-achievements" class="tab-content">
+      <div class="section-title-area">
+        <span class="section-label">Your Journey</span>
+        <h1>Achievements</h1>
+        <p class="section-sub">Unlock badges as you build consistent, low-carbon habits.</p>
+      </div>
+
+      <!-- Streak Banner -->
+      <div class="streak-banner-card card">
+        <div class="streak-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        </div>
+        <div>
+          <span class="streak-label">Current Streak</span>
+          <span class="streak-value"><span id="achievement-streak-days">0</span> days</span>
+        </div>
+      </div>
+
+      <!-- Achievements Grid -->
+      <div class="achievements-grid" id="achievements-grid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 4. TIPS VIEW -->
+    <section id="tab-tips" class="tab-content">
+      <div class="section-title-area">
+        <span class="section-label">Library</span>
+        <h1>Ways to reduce your footprint</h1>
+        <p class="section-sub">Curated, evidence-based actions you can take today. Pick a few and stick with them.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="tips-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="transport">Transport</button>
+        <button class="filter-btn" data-filter="energy">Energy</button>
+        <button class="filter-btn" data-filter="food">Food</button>
+        <button class="filter-btn" data-filter="shopping">Shopping</button>
+      </div>
+
+      <!-- Tips Cards Grid -->
+      <div class="tips-grid" id="tips-grid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Edit Goal Modal -->
+  <div class="modal-overlay" id="goal-modal">
+    <div class="modal-box card">
+      <div class="modal-header">
+        <h3>Edit Monthly Goal</h3>
+        <button class="btn-close" id="close-goal-modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="monthly-target-input">Target Carbon Emission (kg CO<sub>2</sub> / month)</label>
+          <input type="number" id="monthly-target-input" min="10" max="10000" step="10">
+          <p class="input-hint">The global average per person is ~400 kg/month. A sustainable target is under 200 kg/month.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="cancel-goal-btn">Cancel</button>
+        <button class="btn btn-primary" id="save-goal-btn">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <div class="container footer-container">
+      <p>Verdant — track and reduce emissions.</p>
+      <p>Database calculations approximated from basic public IPCC / EPA/ DEFRA averages.</p>
+    </div>
+  </footer>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
